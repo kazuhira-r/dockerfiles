@@ -18,6 +18,8 @@ RUN apt-get update \
                     python3-pip \
                     python3-venv \
                     pipx \
+                    openjdk-25-jdk \
+                    maven \
                     shellcheck \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
@@ -34,10 +36,20 @@ RUN echo "Defaults:user !requiretty" >> /etc/sudoers.d/user \
 
 RUN update-locale LANG=ja_JP.UTF-8 LANGUAGE=ja_JP:
 
+RUN curl -fsSL https://deb.nodesource.com/setup_26.x | bash; \
+    apt-get update \
+    && apt-get install -y nodejs --no-install-recommends \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/*
+
 USER user
 WORKDIR /home/user
 
 RUN curl -fsSL https://gh.io/copilot-install | bash
+
+   
+RUN curl -LsSf https://astral.sh/uv/install.sh | sh
+RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
 
 RUN pipx install apm-cli
 
