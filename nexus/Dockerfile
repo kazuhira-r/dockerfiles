@@ -1,7 +1,7 @@
-FROM ubuntu:24.04
+FROM ubuntu:26.04
 
 ARG nexus_major_version=3
-ARG nexus_version=3.90.1-01
+ARG nexus_version=3.99.2-01
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
