@@ -1,6 +1,7 @@
 FROM ubuntu:26.04
 
 ENV LANG=ja_JP.UTF-8
+ENV TZ=Asia/Tokyo
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
